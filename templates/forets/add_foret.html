@@ -1,0 +1,34 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+    <title>ajouter une foret</title>
+{% endblock %}
+
+{% block body %}
+  <h2>Ajout d'une foret</h2>
+  <form method="post" action="/foret/add" >
+    <fieldset>
+        <label for="surface">Surface</label><br>
+        <input id="surface" type="text" name="surface" size="18" value="" placeholder="Saisir la surface de la foret"><br>
+        <label for="date_relevee">Date Relevee</label><br>
+        <input id="date_relevee" type="date" name="date_relevee" size="18" value="" placeholder="Saisir la date de relevee"><br>
+        <label for="localisation">Localisation</label><br>
+        <input id="localisation" type="text" name="localisation" size="18" value="" placeholder="Saisir la localisation de la foret"><br>
+        <label for="nb_arbre_are">Nombre d'arbre par are</label><br>
+        <input id="nb_arbre_are" type="text" name="nb_arbre_are" size="18" value="" placeholder="Saisir le nombre d'arbre par are"><br>
+        <label for="type_foret_id">Type de foret</label><br>
+        <select id="type_foret_id" name="type_foret_id">
+            {% for type in types %}
+                <option value="{{ type.id_type_foret }}">{{ type.libelle_type }}</option>
+            {% endfor %}
+        </select><br>
+        <label for="cout_entretien">Cout d'entretien</label><br>
+        <input id="cout_entretien" type="text" name="cout_entretien" size="18" value="" placeholder="Saisir le cout d'entretien de la foret"><br>
+        <label for="photo">Photo</label><br>
+        <input id="photo" type="text" name="photo" size="18" value="" placeholder="Saisir le nom de la photo"><br>
+        <br>
+
+        <input type="submit" value="Creer" name="Valider" >
+    </fieldset>
+  </form>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends "layout.html" %}
+
+{% block body %}
+    <title>Forêts</title>
+    <style>
+        .card {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin: 10px;
+            border-radius: 8px;
+            display: inline-block;
+            width: 200px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h1>Les forêts</h1>
+    <form method="POST" action="/filtre">
+        <div>
+            <h3>Filtres</h3>
+            <div>
+                <label>Types de forêts :</label><br>
+                {% for type in types_forets %}
+                    <input type="checkbox" name="id_type_foret" value="{{ type.id_type_foret }}"
+                    {% if type.id_type_foret in filters['id_type_foret'] %}checked{% endif %}>
+                    {{ type.id_type_foret }}<br>
+                {% endfor %}
+            </div>
+            <div>
+                <label>Surface (en hectares) :</label><br>
+                Min : <input type="number" name="surface_min" value="{{ filters['surface_min'] or 0 }}">
+                Max : <input type="number" name="surface_max" value="{{ filters['surface_max'] or 10000 }}">
+            </div>
+            <button type="submit">Filtrer</button>
+            <a href="/filtre">Réinitialiser les filtres</a>
+        </div>
+    </form>
+
+    <h2>Liste des forêts</h2>
+    <div>
+        {% for foret in forets %}
+        <div class="card">
+            <h3>{{ foret.nom }}</h3>
+            <p>Type : {{ foret.libelle_type }}</p>
+            <p>Surface : {{ foret.surface }} hectares</p>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>
+{% endblock %}

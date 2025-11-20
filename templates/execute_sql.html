@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exécution du script SQL</title>
+</head>
+<body>
+    <h1>Exécution du script SQL</h1>
+    {% if message %}
+        <p>{{ message }}</p>
+    {% endif %}
+    <form action="/execute_sql" method="POST">
+        <button type="submit">Exécuter le script SQL</button>
+    </form>
+    <br>
+    <a href="/foret/show">Retour à la liste des forêts</a>
+</body>
+</html>

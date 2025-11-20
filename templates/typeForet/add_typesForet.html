@@ -1,0 +1,18 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+    <title>ajouter un type de foret</title>
+{% endblock %}
+
+{% block body %}
+  <h2>Ajout d'un type de foret</h2>
+  <form method="post" action="/type-foret/add" >
+    <fieldset>
+        <label for="libelle_type">Libelle</label><br>
+        <input id="libelle_type" type="text" name="libelle_type" size="18" value="" placeholder="Saisir le libelle du type de la foret"><br>
+        <label for="image">Photo</label><br>
+        <input id="image" type="text" name="image" size="18" value="" placeholder="Saisir la photo du type de la foret"><br>
+        <input type="submit" value="Creer" name="Valider" >
+    </fieldset>
+  </form>
+{% endblock %}

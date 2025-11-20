@@ -1,0 +1,27 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+    <title>modifier un type d'article</title>
+{% endblock %}
+
+{% block body %}
+  <h2>Modification d'un type d'article</h2>
+
+
+
+  <form method="post" action="/type-foret/edit">
+
+      <input id="id_type_foret" value="{{ type.id_type_foret }}" type="hidden" name="id_type_foret">
+
+    <fieldset>
+
+        <label for="libelle_type">libelle</label><br>
+        <input type="text" name="libelle_type" size="18" value="{{ type.libelle_type }}" id="libelle_type"><br>
+
+        <label for="image">photo</label><br>
+        <input type="text" name="image" size="18" value="{{ type.image }}" id="image"><br>
+
+        <input type="submit" value="Modifier" name="Modifier" >
+    </fieldset>
+    </form>
+{% endblock %}

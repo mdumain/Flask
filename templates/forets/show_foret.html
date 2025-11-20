@@ -1,0 +1,46 @@
+{% extends 'layout.html' %}
+
+
+{% block title %}
+    <title>Foret</title>
+{% endblock %}
+
+{% block body %}
+<h3>Foret</h3>
+<a href="/foret/add">ajouter une foret</a>
+<br><br>
+
+<table class="table table-bordered border-primary">
+    <thead class="thead-dark">
+        <tr>
+            <th>id</th><th>surface</th><th>dateRelevee</th><th>localisation</th><th>nombre arbre</th><th>TypeForet</th><th>cout Entretien</th><th>photo (images correspondent pas aux images installé)</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% if forets | length >= 1 %}
+        {% for ligne in forets %}
+           <tr>
+                  <td>{{ ligne.id_foret }}</td>
+                  <td>{{ ligne.surface }}</td>
+                  <td>{{ ligne.date_relevee }}</td>
+                  <td>{{ ligne.localisation }}</td>
+                  <td>{{ ligne.nb_arbre_are }}</td>
+                  <td>{{ ligne.libelle_type }}</td>
+                  <td>{{ ligne.cout_entretien }}</td>
+                  <td><img style="width:40px;height:40px" src="/static/images/{{ ligne.photo }}" alt="image  de {{ ligne.photo }}"></td>
+                  <td>
+                      <a href="/foret/edit?id_foret={{ ligne.id_foret }}">editer</a>&nbsp;
+                      <a href="/foret/delete?id_foret={{ ligne.id_foret }}" >supprimer</a>
+                  </td>
+           </tr>
+        {% endfor %}
+    {% else %}
+            <tr>
+                  <td>
+                      pas de foret enregistrée
+                  </td>
+           </tr>
+    {% endif %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+    <title>modifier une foret</title>
+{% endblock %}
+
+{% block body %}
+  <h2>Modification d'une foret</h2>
+
+  <form method="post" action="/foret/edit">
+    <fieldset>
+        <input type="hidden" name="id_foret" value="{{foret.id_foret}}">
+
+        <label for="surface">Surface</label><br>
+        <input id="surface" type="text" name="surface" size="18" value="{{foret.surface}}" placeholder="Saisir la surface de la foret"><br>
+        <label for="date_relevee">Date Relevee</label><br>
+        <input id="date_relevee" type="date" name="date_relevee" size="18" value="{{foret.date_relevee}}" placeholder="Saisir la date de relevee"><br>
+        <label for="localisation">Localisation</label><br>
+        <input id="localisation" type="text" name="localisation" size="18" value="{{foret.localisation}}" placeholder="Saisir la localisation de la foret"><br>
+        <label for="nb_arbre_are">Nombre d'arbre par are</label><br>
+        <input id="nb_arbre_are" type="text" name="nb_arbre_are" size="18" value="{{foret.nb_arbre_are}}" placeholder="Saisir le nombre d'arbre par are"><br>
+        <label for="type_foret_id">Type de foret</label><br>
+        <select id="type_foret_id" name="type_foret_id" >
+            <option value="{{ foret.id_type_foret }}" selected>
+            {{ foret.libelle_type }}
+            </option>
+
+            {% for type in types %}
+        {% if type.id_type_foret != foret.id_type_foret %}
+            <option value="{{ type.id_type_foret }}">
+                {{ type.libelle_type }}
+            </option>
+        {% endif %}
+    {% endfor %}
+        </select><br>
+        <label for="cout_entretien">Cout d'entretien</label><br>
+        <input id="cout_entretien" type="text" name="cout_entretien" size="18" value="{{foret.cout_entretien}}" placeholder="Saisir le cout d'entretien de la foret"><br>
+        <label for="photo">Photo</label><br>
+        <input id="photo" type="text" name="photo" size="18" value="{{foret.photo}}" placeholder="Saisir le nom de la photo"><br>
+        <br>
+        <input type="submit" value="Modifier" name="Modifier" >
+    </fieldset>
+  </form>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'layout.html' %}
+
+{% block title %}
+    <title>Types foret</title>
+{% endblock %}
+
+{% block body %}
+<h3>Type de foret</h3>
+<a href="/type-foret/add">ajouter un type de foret</a>
+<br><br>
+
+<table class="table table-bordered border-primary">
+    <thead class="thead-dark">
+        <tr>
+            <th>id</th><th>libelle</th><th>photo</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% if typesForet | length >= 1 %}
+        {% for ligne in typesForet %}
+           <tr>
+                  <td>{{ ligne.id_type_foret }}</td>
+                  <td>{{ ligne.libelle_type }}</td>
+                  <td><img style="width:100px;height:100px" src="/static/images/{{ ligne.image }}" alt="image de {{ ligne.image }}"></td>
+                  <td>
+                      <a href="/type-foret/edit?id={{ ligne.id_type_foret }}">editer</a>&nbsp;
+                      <a href="/type-foret/delete?id={{ ligne.id_type_foret }}" >supprimer</a>
+                  </td>
+           </tr>
+        {% endfor %}
+    {% else %}
+            <tr>
+                  <td>
+                      pas de type de foret enregistrée
+                  </td>
+           </tr>
+    {% endif %}
+    </tbody>
+</table>
+{% endblock %}

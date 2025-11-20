@@ -1,0 +1,24 @@
+{% extends 'layout.html' %}
+{% block title %}
+    <title>Confirmation de suppression</title>
+{% endblock %}
+
+{% block body %}
+    <h1>Suppression d'un type de forêt impossible</h1>
+    <p>Il y a {{ forets|length }} forêt(s) associée(s) à ce type :</p>
+    <ul>
+        {% for foret in forets %}
+            <li>
+                Nom : {{ foret.localisation }} - Surface : {{ foret.surface }}
+                <a href="/foret/delete-cas?id_foret={{ foret.id_foret }}" >supprimer</a>
+            </li>
+        {% endfor %}
+    </ul>
+
+    <form action="/type-foret/delete-all" method="POST">
+        <input type="hidden" name="id_type_foret" value="{{ id_type_foret }}">
+        <button type="submit">Tout supprimer</button>
+    </form>
+    <br>
+    <a href="/type-foret/show">Annuler</a>
+{% endblock %}

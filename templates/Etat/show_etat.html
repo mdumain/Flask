@@ -1,0 +1,63 @@
+{% extends 'layout.html' %}
+
+
+{% block title %}
+    <title>Table d'etat</title>
+{% endblock %}
+
+{% block body %}
+<h3>Etat de la table foret :</h3>
+
+    <!-- Statistiques -->
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="card text-white bg-primary">
+                    <div class="card-body">
+                        <h5 class="card-title">Total des forêts</h5>
+                        <p class="card-text">{{ stats.total_forets }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-white bg-success">
+                    <div class="card-body">
+                        <h5 class="card-title">Surface totale</h5>
+                        <p class="card-text">{{ stats.surface_totale }} ha</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card text-white bg-info">
+                    <div class="card-body">
+                        <h5 class="card-title">Coût moyen d'entretien</h5>
+                        <p class="card-text">{{ stats.cout_moyen_entretien | round(2) }} €</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+
+    <br><br>
+    <h3>Etat de la table type foret :</h3>
+        <p><strong>Total de types de forêts :</strong> {{ total_types }}</p>
+
+    <table class="table table-bordered border-primary">
+        <thead>
+            <tr>
+                <th>Type de Forêt</th>
+                <th>Nombre de Forêts</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for type in types_usage %}
+            <tr>
+                <td>{{ type.libelle_type }}</td>
+                <td>{{ type.nb_forets }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+{% endblock %}
